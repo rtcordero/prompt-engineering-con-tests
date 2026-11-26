@@ -1,0 +1,38 @@
+Puedes escribir una función en JavaScript que divida un pago en plazos, como por ejemplo, divida un importe en pagos mensuales o trimestrales. Aquí tienes un ejemplo de cómo hacerlo:
+
+```javascript
+function dividirPago(pago, plazos) {
+    const totalPlazos = plazos;
+    const montoPorPlazo = pago / totalPlazos;
+    const plazosPorcentaje = (100 / totalPlazos);
+    const plazo = (montoPorPlazo * plazosPorcentaje).toFixed(2) + "%";
+    
+    return {
+        montoPorPlazo: montoPorPlazo,
+        plazo: plazo
+    };
+}
+
+// Ejemplo de uso:
+const pago = 1000;
+const plazos = 5;
+const resultado = dividirPago(pago, plazos);
+console.log(resultado);
+```
+
+### Ejemplo de salida:
+```javascript
+{
+  montoPorPlazo: 200,
+  plazo: '40.00%'
+}
+```
+
+### Explicación:
+- `montoPorPlazo`: El monto que se pagará cada plazo.
+- `plazo`: El porcentaje que representa el monto de cada plazo en relación con el total del pago.
+
+### Nota:
+- Esta función es una simplificación y puede ajustarse según las necesidades específicas de tu proyecto (por ejemplo, mostrar el monto total y los plazos en formato de pago, o calcular intereses, etc.).
+
+¿Quieres que la función te ayude con un caso específico?

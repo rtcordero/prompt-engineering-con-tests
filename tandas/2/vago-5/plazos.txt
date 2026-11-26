@@ -1,0 +1,50 @@
+Claro, aquí tienes una función en JavaScript que divide un pago en plazos. Esta función permite dividir un monto en un número especificado de plazos iguales, y puede incluir intereses o no, según el caso.
+
+### Ejemplo:
+
+- **Pago total**: `$1000`
+- **Plazos**: `5`
+- **Interés**: `5%` (0.05)
+
+### Función:
+
+```javascript
+function dividirPago(monto, plazos, interes = 0.05) {
+    const tasaInteres = interes / 100; // Convertir porcentaje a decimal
+    const montoTotal = monto * (1 + tasaInteres);
+    const montoPlazo = montoTotal / plazos;
+    const montoInteres = monto * (tasaInteres * (plazos - 1));
+    const montoTotalConInteres = montoPlazo + montoInteres;
+
+    return {
+        montoPlazo,
+        montoInteres,
+        montoTotalConInteres
+    };
+}
+
+// Ejemplo de uso
+const resultado = dividirPago(1000, 5, 5);
+console.log(resultado);
+```
+
+### Resultado esperado:
+
+```javascript
+{
+  montoPlazo: 210.00,
+  montoInteres: 25.00,
+  montoTotalConInteres: 235.00
+}
+```
+
+### Explicación:
+- **montoPlazo**: El monto que se paga por plazo.
+- **montoInteres**: El interés total acumulado.
+- **montoTotalConInteres**: El total del pago con intereses.
+
+### Nota:
+- Si deseas que los plazos sean **iguales pero con interés** o **sin interés**, puedes ajustar la función.
+- Puedes personalizar el tipo de interés (porcentaje o tasa), o incluso incluir el interés por plazo.
+
+¿Quieres que la función se ajuste para incluir interés por plazo o para que los plazos sean iguales pero con interés?

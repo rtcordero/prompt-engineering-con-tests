@@ -1,0 +1,35 @@
+Claro! A continuación te presento una función en JavaScript que **divide un pago en plazos**, es decir, **divide una cantidad en un número específico de plazos iguales**.
+
+### Función `dividirPagoEnPlazos`
+
+```javascript
+function dividirPagoEnPlazos(pagoTotal, cantidadDePlazos) {
+    if (cantidadDePlazos === 0) {
+        return 0; // Evita divisiones por cero
+    }
+
+    // Calcula el monto por plazo
+    const montoPorPlazo = pagoTotal / cantidadDePlazos;
+
+    // Devuelve el monto por plazo, redondeado a dos decimales
+    return Math.round(montoPorPlazo * 100) / 100;
+}
+
+// Ejemplo de uso:
+const pagoTotal = 1000;
+const cantidadDePlazos = 5;
+const montoPorPlazo = dividirPagoEnPlazos(pagoTotal, cantidadDePlazos);
+
+console.log(`El monto por plazo es: $${montoPorPlazo}`);
+```
+
+### Ejemplo de salida:
+```
+El monto por plazo es: $200.00
+```
+
+### Notas:
+- Si `cantidadDePlazos` es 0, la función devuelve 0 para evitar errores.
+- La función redondea el monto a dos decimales para mostrarlo en formato monetario.
+
+¿Quieres que la función devuelva un objeto con el monto por plazo y el total?

@@ -1,0 +1,57 @@
+Claro! A continuación te presento una función en JavaScript que **divide un pago en plazos**, es decir, **distribuye un monto en varias cuotas iguales**.
+
+### Caso de uso:
+Supongamos que quieres dividir un pago de **$1000** en **5 plazos iguales**. La función devolvería:
+
+```javascript
+[200, 200, 200, 200, 200]
+```
+
+### Función:
+
+```javascript
+function dividirPago(monto, plazos) {
+    if (plazos <= 0) {
+        return [];
+    }
+
+    // Calcular la cuota por plazo
+    const cuota = monto / plazos;
+
+    // Devolver un array con las cuotas
+    return Array.from({ length: plazos }, (_, i) => cuota);
+}
+
+// Ejemplo de uso
+const pago = 1000;
+const plazos = 5;
+const plazosArray = dividirPago(pago, plazos);
+
+console.log(plazosArray); // [200, 200, 200, 200, 200]
+```
+
+---
+
+### Notas:
+- La función **asumirá que el monto es divisible por el número de plazos**.
+- Si no es divisible, se devolverá un array con valores **redondeados**.
+- Si el número de plazos es **0**, devuelve un array vacío.
+
+---
+
+### Versión con redondeo (para casos donde no sea exacto):
+
+```javascript
+function dividirPago(monto, plazos) {
+    if (plazos <= 0) {
+        return [];
+    }
+
+    const cuota = Math.round(monto / plazos);
+    return Array.from({ length: plazos }, () => cuota);
+}
+```
+
+---
+
+¿Quieres que la función se ajuste para **redondear hacia arriba** o **hacia abajo**?

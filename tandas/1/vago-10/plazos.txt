@@ -1,0 +1,45 @@
+Claro! Aquí tienes una función en JavaScript que divide un pago en plazos, es decir, divide una cantidad en un número específico de plazos iguales.
+
+### Ejemplo:
+Si quieres dividir un pago de `$100` en 5 plazos, la función devolverá `[20, 20, 20, 20, 20]`.
+
+---
+
+### Función en JavaScript:
+
+```javascript
+function dividirPago(pago, plazos) {
+    if (plazos === 0) {
+        return [];
+    }
+
+    // Verificamos que el número de plazos sea válido
+    if (plazos < 1) {
+        return [];
+    }
+
+    // Calculamos el monto por plazo
+    const montoPorPlazo = pago / plazos;
+
+    // Devolvemos un array con los montos de cada plazo
+    return Array.from({ length: plazos }, (_, i) => montoPorPlazo);
+}
+
+// Ejemplo de uso
+const pago = 100;
+const plazos = 5;
+const plazosResultado = dividirPago(pago, plazos);
+
+console.log(plazosResultado); // [20, 20, 20, 20, 20]
+```
+
+---
+
+### Notas:
+- La función devuelve un array de números, que puede ser utilizado en un sistema de pagos.
+- La división se hace de forma exacta, y si el pago no se divide exactamente entre el número de plazos, se redondea hacia abajo (por defecto).
+- Si deseas redondear hacia arriba o hacer una división exacta, puedes ajustar la función.
+
+---
+
+¿Quieres que la función realice una división exacta o redondee hacia arriba?

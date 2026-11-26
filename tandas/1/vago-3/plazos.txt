@@ -1,0 +1,45 @@
+Claro! Aquí tienes una función en JavaScript que divide un pago en plazos. Esta función puede ser útil para distribuir un importe en una cantidad de plazos iguales o en plazos con un margen de error.
+
+### Ejemplo de uso:
+Si quieres dividir un pago de `$100` en 5 plazos, la función devolverá un array con los valores de cada plazo.
+
+---
+
+### Función en JavaScript:
+
+```javascript
+function dividirPago(pago, plazos) {
+    if (plazos <= 0) {
+        return [];
+    }
+
+    const valorPorPlazo = pago / plazos;
+    const plazosRedondeados = Math.round(valorPorPlazo);
+
+    // Aseguramos que los plazos sean enteros y que no se exceda el pago
+    const resultado = [];
+    for (let i = 0; i < plazos; i++) {
+        resultado.push(Math.round(valorPorPlazo));
+    }
+
+    return resultado;
+}
+
+// Ejemplo de uso:
+const pago = 100;
+const plazos = 5;
+const plazosResultado = dividirPago(pago, plazos);
+console.log(plazosResultado); // Output: [20, 20, 20, 20, 20]
+```
+
+---
+
+### Notas:
+- Si `plazos` es 0, devuelve un array vacío.
+- Si `plazos` es 1, devuelve `[pago]`.
+- Si `plazos` es mayor que el número de dígitos en `pago`, se redondea hacia arriba.
+- Puedes ajustar la redondeo según tus necesidades (por ejemplo, con `Math.round`, `Math.ceil`, o `Math.floor`).
+
+---
+
+¿Quieres que la función se ajuste a un margen específico de error o que se use un método diferente?

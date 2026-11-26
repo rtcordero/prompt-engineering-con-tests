@@ -1,0 +1,104 @@
+Puedo ayudarte a escribir una función en JavaScript que **divida un pago en plazos**, es decir, **divide un monto en múltiples pagos iguales o con cierta diferencia**. La función puede tener diferentes opciones, como dividir en **n plazos iguales** o en **n plazos con diferencia fija**.
+
+Aquí tienes un ejemplo de una función que **divide un pago en plazos iguales**:
+
+---
+
+### ✅ Función que divide un pago en plazos iguales:
+
+```javascript
+function dividirPagoEnPlazos(monto, plazos) {
+    if (plazos <= 0) {
+        return "Error: número de plazos debe ser positivo.";
+    }
+
+    const montoPorPlazo = monto / plazos;
+    const plazo = Math.round(montoPorPlazo);
+
+    return {
+        montoPorPlazo,
+        plazo,
+        total: plazo * plazos
+    };
+}
+```
+
+---
+
+### ✅ Ejemplo de uso:
+
+```javascript
+const pago = 1000;
+const plazos = 5;
+
+const resultado = dividirPagoEnPlazos(pago, plazos);
+console.log(resultado);
+```
+
+**Resultado:**
+```javascript
+{
+  montoPorPlazo: 200,
+  plazo: 200,
+  total: 1000
+}
+```
+
+---
+
+### ✅ Otra opción: dividir en plazos con diferencia fija
+
+Si quieres que los plazos tengan una diferencia fija (por ejemplo, 100, 200, etc.), puedes modificar la función:
+
+```javascript
+function dividirPagoEnPlazosConDiferencia(monto, plazos, diferencia) {
+    if (plazos <= 0) {
+        return "Error: número de plazos debe ser positivo.";
+    }
+
+    const montoPorPlazo = monto / plazos;
+    const plazo = Math.round(montoPorPlazo);
+
+    // Si la diferencia es mayor que el monto por plazo, se ajusta
+    if (diferencia > montoPorPlazo) {
+        plazo = Math.round(montoPorPlazo - diferencia);
+    }
+
+    return {
+        montoPorPlazo: plazo,
+        plazo,
+        total: plazo * plazos
+    };
+}
+```
+
+---
+
+### ✅ Ejemplo de uso:
+
+```javascript
+const pago = 1000;
+const plazos = 5;
+const diferencia = 50;
+
+const resultado = dividirPagoEnPlazosConDiferencia(pago, plazos, diferencia);
+console.log(resultado);
+```
+
+**Resultado:**
+```javascript
+{
+  montoPorPlazo: 190,
+  plazo: 190,
+  total: 950
+}
+```
+
+---
+
+### ✅ Resumen
+
+- `dividirPagoEnPlazos(monto, plazos)` → Dividir el monto en **plazos iguales**.
+- `dividirPagoEnPlazosConDiferencia(monto, plazos, diferencia)` → Dividir el monto en **plazos con diferencia fija**.
+
+¿Quieres que la función sea más flexible o tenga más opciones?

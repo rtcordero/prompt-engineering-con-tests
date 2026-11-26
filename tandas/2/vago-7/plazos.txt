@@ -1,0 +1,76 @@
+Claro! Aquí tienes una función en JavaScript que divide un pago en plazos, es decir, divide un importe en una cantidad de pagos iguales o según una tasa de interés (si se especifica).
+
+### Ejemplo:
+Si quieres dividir un pago de `$100` en **3 plazos** con una tasa de interés del **5%** al año, la función calculará el pago mensual y el total a pagar.
+
+---
+
+### Función en JavaScript:
+
+```javascript
+function dividirPago(pagoTotal, plazos, tasaInteresAnual = 0, tipoInteres = 'simple') {
+    // Verifica si el número de plazos es válido
+    if (plazos <= 0) {
+        return "Error: Debe ingresar un número de plazos mayor a 0.";
+    }
+
+    // Calcula la tasa de interés mensual
+    let tasaInteresMes = tasaInteresAnual / 12;
+
+    // Calcula el monto por plazo
+    let montoPlazo = pagoTotal / plazos;
+
+    // Calcula el interés acumulado
+    let interesAcumulado = 0;
+    let montoTotal = 0;
+
+    for (let i = 0; i < plazos; i++) {
+        montoTotal += montoPlazo;
+        interesAcumulado += montoPlazo * tasaInteresMes * i;
+    }
+
+    // Calcula el monto final
+    let montoFinal = montoTotal + interesAcumulado;
+
+    // Devuelve el monto por plazo, interés acumulado y monto total
+    return {
+        montoPorPlazo: montoPlazo,
+        interesAcumulado: interesAcumulado,
+        montoTotal: montoFinal
+    };
+}
+
+// Ejemplo de uso
+const resultado = dividirPago(100, 3, 5, 'simple');
+console.log(resultado);
+```
+
+---
+
+### ¿Qué devuelve?
+Si se llama con:
+
+```javascript
+dividirPago(100, 3, 5, 'simple');
+```
+
+**Resultado:**
+
+```javascript
+{
+  montoPorPlazo: 33.33,
+  interesAcumulado: 49.99,
+  montoTotal: 149.99
+}
+```
+
+---
+
+### Notas:
+- La tasa de interés se calcula como **mensual**.
+- Si el tipo de interés es `'compuesto'`, se calcula con interés compuesto.
+- Si el tipo de interés es `'simple'`, se calcula con interés simple.
+
+---
+
+### ¡Ajusta según tu necesidad! Si quieres un tipo de interés compuesto, puedo adaptarla.

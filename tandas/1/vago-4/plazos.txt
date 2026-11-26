@@ -1,0 +1,67 @@
+Claro! A continuación te presento una función en **JavaScript** que **divide un pago en plazos**, es decir, **distribuye un monto en varios pagos iguales o aproximados**.
+
+### ¿Qué hace la función?
+- Recibe el **monto total a pagar** y el **número de plazos**.
+- Divide el monto en **plazos iguales**.
+- Devuelve un array con los valores de cada plazo.
+
+---
+
+### Ejemplo:
+
+```javascript
+function dividirPago(monto, plazos) {
+    if (plazos <= 0) {
+        return [];
+    }
+
+    const valorPorPlazo = monto / plazos;
+    const plazosArray = Array.from({ length: plazos }, (_, i) => valorPorPlazo);
+
+    return plazosArray;
+}
+
+// Ejemplo de uso:
+const monto = 100;
+const plazos = 5;
+const plazosArray = dividirPago(monto, plazos);
+console.log(plazosArray); // [20, 20, 20, 20, 20]
+```
+
+---
+
+### Notas:
+- Si el monto no es divisible por el número de plazos, se distribuirá **igualmente** (cada plazo tendrá el mismo valor, incluso si hay un resto).
+- Si el número de plazos es 0, devolverá un array vacío.
+
+---
+
+### Función con redondeo (opcional):
+Si quieres que los valores se redondeen, puedes agregar un ajuste:
+
+```javascript
+function dividirPago(monto, plazos) {
+    if (plazos <= 0) {
+        return [];
+    }
+
+    const valorPorPlazo = Math.round(monto / plazos);
+    const plazosArray = Array.from({ length: plazos }, (_, i) => valorPorPlazo);
+
+    return plazosArray;
+}
+```
+
+---
+
+### Ejemplo con redondeo:
+```javascript
+const monto = 100;
+const plazos = 5;
+const plazosArray = dividirPago(monto, plazos);
+console.log(plazosArray); // [20, 20, 20, 20, 20]
+```
+
+---
+
+Si quieres que los valores sean **redondeados a la baja o a la cima**, puedes ajustar el redondeo. ¿Quieres que la función sea más flexible o tenga opciones de redondeo?

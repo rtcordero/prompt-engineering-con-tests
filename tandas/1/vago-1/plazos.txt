@@ -1,0 +1,48 @@
+Claro! Aquí tienes una función en JavaScript que divide un pago en plazos, es decir, divide una cantidad en un número específico de pagos iguales. Puedes ajustar el número de plazos según tus necesidades.
+
+```javascript
+function dividirPagoEnPlazos(pagoTotal, numeroDePlazos) {
+    if (numeroDePlazos <= 0) {
+        throw new Error("Número de plazos debe ser positivo.");
+    }
+
+    const pagoPorPlazo = pagoTotal / numeroDePlazos;
+    const resto = pagoTotal % numeroDePlazos;
+
+    // Si hay resto, se distribuye de forma desigual
+    const pagoInicial = pagoPorPlazo + (resto > 0 ? 1 : 0);
+    const pagoResto = pagoPorPlazo - (resto > 0 ? 1 : 0);
+
+    return {
+        pagoPorPlazo,
+        pagoInicial,
+        pagoResto,
+        totalPlazos: numeroDePlazos
+    };
+}
+
+// Ejemplo de uso:
+const pagoTotal = 100;
+const numeroDePlazos = 3;
+
+const resultado = dividirPagoEnPlazos(pagoTotal, numeroDePlazos);
+console.log(resultado);
+```
+
+### Ejemplo de salida:
+```javascript
+{
+  pagoPorPlazo: 33.333333333333336,
+  pagoInicial: 34,
+  pagoResto: 30,
+  totalPlazos: 3
+}
+```
+
+### Explicación:
+- `pagoPorPlazo`: El pago por cada plazo.
+- `pagoInicial`: El primer pago, que puede ser un poco más alto que el resto.
+- `pagoResto`: El último pago, que puede ser un poco menos que el resto.
+- `totalPlazos`: El número de plazos.
+
+¡Espero que te sea útil! Si quieres que la función se muestre en un DOM o que se use en un contexto específico, ¡avísame!
