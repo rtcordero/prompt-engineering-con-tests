@@ -1,0 +1,14 @@
+Escribe en JavaScript la función dividirEnPlazos(total, n), exportada con export, en un módulo ES.
+
+- total es un número entero de céntimos; n es el número de plazos.
+- Devuelve un array de n números enteros de céntimos que suman exactamente total.
+- Si sobran céntimos, los primeros plazos llevan uno más.
+- Si n no es un entero mayor o igual que 1, lanza un RangeError.
+
+Ejemplos:
+- dividirEnPlazos(10000, 3) devuelve [3334, 3333, 3333]
+- dividirEnPlazos(5000, 1) devuelve [5000]
+- dividirEnPlazos(2, 4) devuelve [1, 1, 0, 0]
+- dividirEnPlazos(100, 0) lanza RangeError
+
+Responde solo con el código, en un bloque ```js.

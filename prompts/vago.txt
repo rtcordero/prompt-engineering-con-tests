@@ -1,0 +1,1 @@
+Escribe una función en JavaScript que divida un pago en plazos.
