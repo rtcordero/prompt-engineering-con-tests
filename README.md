@@ -1,6 +1,6 @@
 # Prompt engineering con tests
 
-Experimento del artículo [«Prompt engineering: qué es y cómo pedir código a una IA»](https://rubentejera.com/prompt-engineering/), de rubentejera.com (de próxima publicación). Se pide la misma función a un modelo local pequeño con tres prompts distintos, diez veces cada uno, y se mide con tests cuántas funciones son correctas.
+Experimento del artículo [«Prompt engineering: qué es y cómo pedir código a una IA»](https://rubentejera.com/prompt-engineering/), de rubentejera.com. Se pide la misma función a un modelo local pequeño con tres prompts distintos, diez veces cada uno, y se mide con tests cuántas funciones son correctas.
 
 La función, `dividirEnPlazos(total, n)`, divide un pago en `n` plazos, en céntimos, y los primeros plazos llevan el céntimo que sobra.
 
